@@ -1,0 +1,12 @@
+services:
+  target:
+    build: ./target
+    hostname: target
+    ports:
+      - "8080:80"
+  agent:
+    build: ./agent
+    depends_on:
+      - target
+    environment:
+      - LOG_MINUTES_AGO=10
